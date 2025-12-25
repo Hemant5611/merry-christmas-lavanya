@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Lavanya 🎄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --red:#b11226;
+      --green:#0b6b3a;
+      --gold:#d4af37;
+      --snow:#f7f7fb;
+      --ink:#0f172a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--ink);
+      background: radial-gradient(1200px 600px at 10% -10%, #ffffff 0%, #eef2ff 30%, #f8fafc 60%) fixed;
+      overflow-x:hidden;
+    }
+    /* Snow */
+    .snow{position:fixed; inset:0; pointer-events:none; z-index:0}
+    .snow i{position:absolute; top:-10px; width:8px; height:8px; background:white; border-radius:50%; opacity:.8; animation: fall linear infinite}
+    @keyframes fall{to{transform:translateY(110vh)}}
+
+    header{
+      position:relative; z-index:1;
+      padding:80px 20px 40px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-block; padding:6px 14px; border-radius:999px;
+      background:linear-gradient(135deg, var(--red), var(--green)); color:white; font-size:12px; letter-spacing:.08em
+    }
+    h1{
+      font-family:"Playfair Display", serif;
+      font-size:clamp(36px, 6vw, 72px);
+      margin:16px 0 10px;
+      background:linear-gradient(135deg, var(--red), var(--gold));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .sub{opacity:.8}
+
+    .hero{
+      max-width:1100px; margin:0 auto; padding:10px 20px 40px; position:relative; z-index:1;
+      display:grid; grid-template-columns:1.2fr .8fr; gap:24px
+    }
+    @media(max-width:900px){.hero{grid-template-columns:1fr}}
+
+    .card{
+      background:rgba(255,255,255,.85);
+      backdrop-filter: blur(10px);
+      border:1px solid #e5e7eb;
+      border-radius:20px;
+      box-shadow:0 20px 40px rgba(15,23,42,.08);
+      padding:24px
+    }
+
+    .wish{
+      font-size:18px; line-height:1.8
+    }
+    .highlight{color:var(--green); font-weight:600}
+
+    .controls{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:14px 20px; border-radius:14px; font-weight:600; letter-spacing:.02em;
+      background:linear-gradient(135deg, var(--green), var(--gold)); color:#062d1a;
+      box-shadow:0 10px 20px rgba(11,107,58,.25)
+    }
+    .btn.secondary{background:linear-gradient(135deg, #fff, #eef2ff); color:#111827}
+
+    .ornament{
+      position:relative; height:100%;
+      background:linear-gradient(180deg, #0b6b3a, #0a3f2a);
+      color:white
+    }
+    .ornament h3{margin-top:0}
+    .tree{
+      width:100%; height:220px; border-radius:16px; margin-top:12px;
+      background: radial-gradient(circle at 50% 10%, #d4af37 0 6px, transparent 7px),
+                  linear-gradient(transparent 70%, #6b3f1d 0),
+                  conic-gradient(from 180deg at 50% 100%, #0b6b3a 0 120deg, #0f7a45 0 240deg, #0b6b3a 0);
+    }
+
+    footer{position:relative; z-index:1; text-align:center; padding:30px; opacity:.7}
+
+    /* Modal */
+    .modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(15,23,42,.5); z-index:10}
+    .modal .box{
+      max-width:720px; margin:20px; padding:28px; border-radius:22px;
+      background:linear-gradient(135deg, #ffffff, #f8fafc);
+      box-shadow:0 30px 60px rgba(15,23,42,.3);
+      border:3px dashed var(--gold)
+    }
+    .modal h2{margin-top:0; font-family:"Playfair Display", serif}
+    .close{float:right; background:none; border:none; font-size:22px; cursor:pointer}
+
+    /* Music */
+    .music{
+      position:fixed; right:16px; bottom:16px; z-index:2;
+      background:white; border-radius:999px; padding:10px 14px; box-shadow:0 10px 20px rgba(0,0,0,.15)
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <header>
+    <span class="badge">SEASON'S GREETINGS</span>
+    <h1>Merry Christmas, Lavanya 🎄</h1>
+    <p class="sub">A small professional surprise made with lots of warmth ✨</p>
+  </header>
+
+  <main class="hero">
+    <section class="card">
+      <p class="wish">
+        May this Christmas bring you <span class="highlight">peace, smiles, and bright moments</span> that stay all year long.
+        Thank you for being a wonderful person and making days lighter just by being you.
+      </p>
+      <div class="controls">
+        <button class="btn" id="giftBtn">Click me for small gift 🎁</button>
+        <button class="btn secondary" id="musicToggle">Play Music ▶️</button>
+      </div>
+    </section>
+
+    <aside class="card ornament">
+      <h3>Seasonal Vibes</h3>
+      <p>Elegant colors • soft snow • gentle music</p>
+      <div class="tree" aria-hidden="true"></div>
+    </aside>
+  </main>
+
+  <footer>
+    Made with care • Wishing you joy today and always
+  </footer>
+
+  <!-- Music: add a file named bgm.mp3 in the same folder -->
+  <div class="music">
+    <audio id="bgm" loop>
+      <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+    🎵
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <button class="close" id="close">✕</button>
+      <h2>🎄 Merry Christmas & a Happy New Year 🎉</h2>
+      <p>
+        Merry Christmas and a Happy New Year,
+        thank you to be my best friend and i am more worth than 2 milliom not 2ruppes.
+        Thank you to be part of life, and pls be a part of my life as a best friend always.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Snowflakes
+    const snow = document.querySelector('.snow');
+    for(let i=0;i<60;i++){
+      const f=document.createElement('i');
+      const size=Math.random()*6+4;
+      f.style.left=Math.random()*100+'%';
+      f.style.width=f.style.height=size+'px';
+      f.style.animationDuration=(Math.random()*5+5)+'s';
+      f.style.opacity=Math.random();
+      snow.appendChild(f);
+    }
+
+    // Modal
+    const modal=document.getElementById('modal');
+    document.getElementById('giftBtn').onclick=()=>modal.style.display='grid';
+    document.getElementById('close').onclick=()=>modal.style.display='none';
+
+    // Music
+    const bgm=document.getElementById('bgm');
+    const toggle=document.getElementById('musicToggle');
+    let playing=false;
+    toggle.onclick=()=>{
+      if(!playing){ bgm.play(); toggle.textContent='Pause Music ⏸️'; }
+      else{ bgm.pause(); toggle.textContent='Play Music ▶️'; }
+      playing=!playing;
+    };
+  </script>
+</body>
+</html>
